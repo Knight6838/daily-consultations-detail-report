@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#151f31">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Daily Consultations">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Daily Consultations Detail Report</title>
+  <link rel="icon" type="image/svg+xml" href="app-icon.svg">
+  <link rel="apple-touch-icon" href="app-icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="title-block">
+        <div class="brandline">
+          <img class="brand-icon" src="app-icon.svg" alt="">
+          <p class="eyebrow">DAILY REPORT</p>
+        </div>
+        <h1>Daily Consultations Detail Report</h1>
+        <p class="subtitle">Type a count or a sum like <strong>12+5</strong>. The report updates as you go.</p>
+      </div>
+      <div class="header-controls">
+        <div class="install-field">
+          <label for="installButton">App</label>
+          <button class="install-button" id="installButton" type="button">Install</button>
+        </div>
+        <div class="theme-field">
+          <span class="theme-label">Theme</span>
+          <button class="theme-trigger" id="themeToggle" type="button" aria-expanded="false" aria-controls="themePopover">
+            <span id="currentTheme">System</span>
+            <span class="theme-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="theme-popover" id="themePopover" hidden>
+            <section class="theme-presets">
+              <div class="theme-section-heading">
+                <h2>Pinned presets</h2>
+                <span>PINNED</span>
+              </div>
+              <div class="theme-preset-grid">
+                <button class="theme-preset" type="button" data-preset="system">System</button>
+                <button class="theme-preset" type="button" data-preset="dark">Dark</button>
+                <button class="theme-preset" type="button" data-preset="light">Light</button>
+                <button class="theme-preset" type="button" data-preset="ocean">Ocean</button>
+                <button class="theme-preset" type="button" data-preset="forest">Forest</button>
+                <button class="theme-preset" type="button" data-preset="brown">Dark Brown</button>
+                <button class="theme-preset" type="button" data-preset="custom">Custom</button>
+              </div>
+            </section>
+            <section class="custom-colors">
+              <div class="theme-section-heading">
+                <h2>Personal colors</h2>
+                <span>Customize</span>
+              </div>
+              <label class="color-choice" for="backgroundColor">
+                <span>Background</span>
+                <input id="backgroundColor" type="color" value="#151f31">
+              </label>
+              <label class="color-choice" for="surfaceColor">
+                <span>Cards &amp; fields</span>
+                <input id="surfaceColor" type="color" value="#1d2a3d">
+              </label>
+              <label class="color-choice" for="accentColor">
+                <span>Accent</span>
+                <input id="accentColor" type="color" value="#69cdc1">
+              </label>
+              <button class="apply-saved-colors" id="applySavedColors" type="button">Use saved colors</button>
+            </section>
+          </div>
+        </div>
+        <div class="date-field">
+          <label for="reportDate"><span class="calendar-icon">▣</span> Date</label>
+          <div class="date-input-wrap">
+            <input id="reportDate" type="date">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="content-grid">
+      <div class="shift-column" id="morningColumn"></div>
+      <div class="shift-column" id="eveningColumn"></div>
+
+      <aside class="preview-card">
+        <div class="preview-header">
+          <h2>Preview</h2>
+          <time id="previewDate">03/December/2026</time>
+        </div>
+        <div class="preview-copy" id="previewText"></div>
+        <div class="preview-actions">
+          <button class="copy-button" id="copyButton" type="button">
+            <span class="copy-icon">▣</span>
+            <span id="copyLabel">Copy report</span>
+          </button>
+          <button class="clear-button" id="clearButton" type="button" aria-label="Clear all counts" title="Reset all counts to 00">
+            <span class="clear-icon" aria-hidden="true">↺</span>
+            <span>Clear all</span>
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <dialog class="install-dialog" id="installDialog" aria-labelledby="installDialogTitle">
+      <form method="dialog">
+        <button class="install-dialog-close" aria-label="Close">×</button>
+      </form>
+      <p class="eyebrow">INSTALL APP</p>
+      <h2 id="installDialogTitle">Use Daily Consultations on this device</h2>
+      <p class="install-intro" id="installInstructions"></p>
+      <button class="install-dialog-ok" id="installDialogOk" type="button">Got it</button>
+    </dialog>
+
+    <footer>
+      © 2026 Daily Consultations Detail Report
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
